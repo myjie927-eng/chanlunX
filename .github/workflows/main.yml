@@ -11,10 +11,10 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v4
 
     - name: Install CMake
-      uses: lukka/get-cmake@v3
+      uses: lukka/get-cmake@latest
 
     - name: Configure CMake
       run: cmake -B build -A x64
@@ -23,7 +23,7 @@ jobs:
       run: cmake --build build --config Release
 
     - name: Upload DLL
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v4
       with:
         name: ChanlunX-DLL
         path: build/Release/*.dll
